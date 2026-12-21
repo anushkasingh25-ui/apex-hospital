@@ -208,31 +208,50 @@ export default function Home() {
 
   return (
     <main>
+      
+     <header className="header">
+      <div className="header-content">
+    <a href="#home" className="logo" onClick={() => setMenuOpen(false)}>
+      <span className="logo-mark">A+</span>
+      <span className="logo-text">
+        <strong>APEX HOSPITAL</strong>
+        <small>MULTISPECIALITY & CHILD CARE</small>
+      </span>
+    </a>
 
-      <header className="header">
-        <div className="header-content">
-          <a href="#home" className="logo">
-            Apex Hospital
-          </a>
+    <button
+      type="button"
+      className="menu-toggle"
+      onClick={() => setMenuOpen(!menuOpen)}
+      aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+      aria-expanded={menuOpen}
+      aria-controls="main-navigation"
+    >
+      {menuOpen ? <X size={25} /> : <Menu size={25} />}
+    </button>
 
-          <button
-            className="menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+    <nav
+      id="main-navigation"
+      className={`navigation ${menuOpen ? "open" : ""}`}
+    >
+      <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+      <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+      <a href="#doctors" onClick={() => setMenuOpen(false)}>Doctors</a>
+      <a href="#services" onClick={() => setMenuOpen(false)}>Specialities</a>
+      <a href="#facilities" onClick={() => setMenuOpen(false)}>Facilities</a>
+      <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
 
-          <nav className={`navigation ${menuOpen ? "open" : ""}`}>
-            <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-            <a href="#doctors" onClick={() => setMenuOpen(false)}>Doctors</a>
-            <a href="#services" onClick={() => setMenuOpen(false)}>Specialities</a>
-            <a href="#facilities" onClick={() => setMenuOpen(false)}>Facilities</a>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
-          </nav>
+      <a
+        href="#appointment"
+        className="header-button"
+        onClick={() => setMenuOpen(false)}
+      >
+        Book Now
+      </a>
+         </nav>
         </div>
-      </header>
+     </header>
+
 
 
       <div className="top-bar">
